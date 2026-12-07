@@ -1,7 +1,7 @@
 {
   // Sleek City Online: one Worker = game files (static assets, free + unlimited) + multiplayer backend.
   "name": "sleek-city-online",
-  "main": "src/worker.js",
+  "main": "./worker.js",
   "compatibility_date": "2026-12-01",
 
   // The game itself (public/index.html ...). Static asset requests are free and never invoke the Worker.
