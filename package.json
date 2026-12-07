@@ -1,0 +1,13 @@
+{
+  "name": "sleek-city-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sleek City - free global multiplayer (Cloudflare Workers + Durable Objects, free plan)",
+  "scripts": {
+    "local": "node dev-server.js",
+    "test": "node test/logic.test.js && node test/net.test.js",
+    "dev": "npx wrangler@latest dev",
+    "deploy": "npx wrangler@latest deploy"
+  }
+}

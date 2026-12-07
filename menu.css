@@ -1,0 +1,81 @@
+
+/* ===================== Sleek City: cinematic start screen + phone layout ===================== */
+#bgc{position:fixed!important;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+#bgShade{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#050816f0 0%,#050816b8 34%,#05081620 66%,#05081600 100%),linear-gradient(0deg,#050816d9 0%,#05081600 38%)}
+#menu::before{display:none}
+#menu>*{position:relative;z-index:1}
+#menu>#bgc,#menu>#bgShade{position:fixed}
+#menu.peek #bgc,#menu.peek #bgShade{display:none}
+#menu{padding:max(16px,env(safe-area-inset-top)) clamp(14px,4vw,64px) 32px;scrollbar-width:thin}
+#mHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+#menu h1{margin:0;font-size:clamp(30px,5vw,60px);letter-spacing:5px;background:linear-gradient(100deg,#ffb703 0%,#ff7a18 40%,#ff2bd6 75%,#ffb703 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite;filter:drop-shadow(0 4px 18px #ff7a1866)}
+@keyframes sheen{to{background-position:-220% 0}}
+.badge{font:800 clamp(10px,1.4vw,13px) Orbitron,sans-serif;letter-spacing:3px;padding:5px 10px;border-radius:999px;color:#04211e;background:linear-gradient(90deg,#34f5e2,#7ffcf0);box-shadow:0 0 18px #19e6d477;align-self:flex-start;margin-top:6px}
+.mchips{display:flex;gap:8px}.mchips span{background:#0a1030cc;border:1px solid #ffffff2a;border-radius:999px;padding:6px 14px;font:700 15px Rajdhani,sans-serif;letter-spacing:.5px}
+#chipWallet{color:var(--ac);border-color:#ffb70055}
+#menu .tag{margin:2px 0 6px;font-size:clamp(15px,1.8vw,20px);letter-spacing:.6px;opacity:.9}
+#tabs{margin:14px 0 18px;gap:8px}
+#tabs button{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:#0a1030b8;border-color:#ffffff26}
+#tabs button.on{background:linear-gradient(180deg,#ffd04a,#ff9d00);border-color:#ffd04a}
+#tabs button:nth-child(1)::before{content:"\1F3C1"}#tabs button:nth-child(2)::before{content:"\1F697"}#tabs button:nth-child(3)::before{content:"\1F464"}#tabs button:nth-child(4)::before{content:"\1F558"}#tabs button:nth-child(5)::before{content:"\2753"}#tabs button:nth-child(6)::before{content:"\2B50"}#tabs button:nth-child(7)::before{content:"\1F310"}
+#tabs button{order:5}#tabs button:nth-child(1){order:1}#tabs button:nth-child(7){order:2}
+#tabs button:last-child{border-color:#ff9af0;color:#ffd1f7}#tabs button.on:last-child{color:#1b1100}
+.heroSpacer{display:none}
+.heroBtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:900px;margin:6px 0 14px}
+.hb{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;min-height:84px;border-radius:16px;border:1px solid #ffffff33;background:linear-gradient(180deg,#141c44ee,#0a1030ee);text-transform:none;letter-spacing:0;box-shadow:0 10px 30px #0008}
+.hb i{font-style:normal;font-size:34px;line-height:1;flex:none;filter:drop-shadow(0 2px 6px #0008)}
+.hb span{display:block;min-width:0}.hb b{display:block;font:900 clamp(16px,2vw,21px) Orbitron,sans-serif;letter-spacing:2px;margin:0 0 3px;color:#fff}
+.hb small{display:block;font:600 15px Rajdhani,sans-serif;opacity:.82;line-height:1.2}
+.hb.online{background:linear-gradient(135deg,#b01fa0,#5b2bd6 70%);border-color:#ff9af0;box-shadow:0 0 28px #ff2bd655,0 10px 30px #0008}
+.hb.free{background:linear-gradient(135deg,#ff9d00,#c25a00);border-color:#ffd04a;box-shadow:0 0 22px #ffb70044,0 10px 30px #0008}.hb.free b,.hb.free small{color:#1b1100}
+.hb.pick{background:linear-gradient(135deg,#12bfae,#0a6f8a);border-color:#7ffcf0;box-shadow:0 0 22px #19e6d444,0 10px 30px #0008}.hb.pick b{color:#02201d}.hb.pick small{color:#02201d}
+.hb:hover{transform:translateY(-3px);filter:brightness(1.1)}
+#walletTxt{margin:0 0 12px;font-size:16px}
+.setup{max-width:900px;background:#0a1030cc;border:1px solid #ffffff22;border-radius:14px;padding:4px 16px}
+.setup summary{cursor:pointer;padding:12px 0;font:700 17px Rajdhani,sans-serif;letter-spacing:.8px;list-style:none}
+.setup summary::-webkit-details-marker{display:none}
+.setup[open]{padding-bottom:16px}.setup b{display:inline-block;margin:8px 8px 4px 0;color:var(--cy);letter-spacing:1px}
+.helpRow{margin-top:14px}
+.sec{max-width:980px}
+body:not(.touch) #menu .card{backdrop-filter:blur(10px)}
+body.touch #menu .card,body.touch .setup,body.touch .mchips span{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.touch #menu .card{background:#0a1030ee}
+
+/* portrait phones: the menu works in portrait, only driving needs landscape */
+body.portrait:not(.playing) #rot{display:none!important}
+body.portrait:not(.playing) #menu{visibility:visible!important}
+@media(max-width:760px){
+  #menu{padding:max(12px,env(safe-area-inset-top)) 14px 100px}
+  #menu h1{font-size:clamp(28px,9vw,40px);letter-spacing:3px}
+  .mchips span{padding:5px 10px;font-size:13px}.mchips #chipName{display:none}
+  #menu .tag{font-size:14px}
+  #menu>#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:6px 4px max(6px,env(safe-area-inset-bottom));background:#050816f5;border-top:1px solid #ffffff26}
+  #tabs button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;padding:6px 0;font-size:10px;letter-spacing:.2px;background:none!important;border:0!important;box-shadow:none!important;border-radius:10px;color:#b8c0e8;text-transform:none;font-weight:700}
+  #tabs button::before{font-size:21px;line-height:1.1}
+  #tabs button.on{color:var(--ac)!important;background:#ffffff14!important}
+  #tabs button:last-child,#tabs button.on:last-child{color:inherit}
+  #tabs button.on{color:var(--ac)!important}
+  .heroSpacer{display:block;height:clamp(150px,27vh,260px)}
+  .heroBtns{grid-template-columns:1fr;gap:10px}
+  .hb{min-height:72px;padding:12px 14px}.hb i{font-size:30px}.hb b{font-size:17px}.hb small{font-size:14px}
+  .olgrid{grid-template-columns:1fr}
+  .setup summary{font-size:16px}
+  .fr{grid-template-columns:repeat(2,1fr)}
+  .mpbox{width:100%}
+  button{min-height:40px}
+}
+/* phones in landscape: compact header, tabs stay on top, three hero buttons in a row */
+@media(max-height:520px) and (min-width:761px){
+  #menu{padding:max(8px,env(safe-area-inset-top)) clamp(10px,3vw,40px) 16px}
+  #menu h1{font-size:28px;letter-spacing:3px}.badge{font-size:9px;padding:3px 8px;margin-top:2px}
+  #menu .tag{display:none}
+  #tabs{margin:6px 0 8px;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}#tabs::-webkit-scrollbar{display:none}#tabs button{padding:5px 11px;font-size:12px;letter-spacing:.6px;flex:none;gap:5px}
+  .mchips span{padding:3px 10px;font-size:13px}
+  .heroBtns{grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 8px}
+  .hb{min-height:60px;padding:8px 10px;gap:8px}.hb i{font-size:24px}.hb b{font-size:13px;letter-spacing:1px}.hb small{font-size:12px}
+  #walletTxt{margin-bottom:6px;font-size:14px}
+  .setup summary{padding:7px 0;font-size:14px}
+  #bgShade{background:linear-gradient(90deg,#050816ee 0%,#050816aa 40%,#05081600 80%)}
+}
+@media(prefers-reduced-motion:reduce){#menu h1{animation:none}}
